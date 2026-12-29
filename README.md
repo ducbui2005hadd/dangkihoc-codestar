@@ -1,16 +1,18 @@
-﻿# Codestar Academy
+﻿# Codestar Academy – Mini CRM lớp học
 
-Website quản lý đăng ký khóa học được xây dựng bằng PHP.
+Website quản lý đăng ký khóa học được xây dựng bằng PHP 8.4, Composer và JSON.
 
-## Công nghệ sử dụng
+## 1. Công nghệ sử dụng
 
-- PHP
-- HTML
-- CSS
-- JavaScript
+- PHP 8.4+
+- Composer 2
+- Monolog 3
+- HTML, CSS, JavaScript
 - JSON
+- OOP, PSR-4 Autoload
+- Repository Pattern
 
-## Chức năng
+## 2. Chức năng
 
 ### Học viên
 - Đăng ký khóa học.
@@ -27,19 +29,102 @@ Website quản lý đăng ký khóa học được xây dựng bằng PHP.
 - Quản lý tài khoản.
 - Khóa và mở khóa tài khoản.
 
-## Cài đặt
+## 3. Yêu cầu môi trường
 
-1. Cài đặt XAMPP.
-2. Clone repository vào thư mục `htdocs`.
-3. Khởi động Apache.
-4. Truy cập `http://localhost/codestar-portal/`.
+- Windows
+- XAMPP (Apache)
+- PHP 8.4 trở lên
+- Composer 2
 
-## Lưu ý
+## 4. Cài đặt dự án
 
-Dữ liệu tài khoản và đăng ký được lưu trong các file JSON riêng, không được đưa lên repository công khai.
+### Bước 1: Clone repository
 
-Cần khởi tạo dữ liệu và tài khoản quản trị viên trước khi sử dụng trên máy mới.
+Mở PowerShell tại thư mục `htdocs`:
 
-## Repository
+```powershell
+git clone https://github.com/ducbui2005hadd/dangkihoc-codestar.git codestar-portal
+cd codestar-portal
+```
+
+### Bước 2: Cài đặt thư viện
+
+```powershell
+composer install
+```
+
+### Bước 3: Khởi tạo dữ liệu mẫu
+
+```powershell
+composer seed
+```
+
+Lệnh này tạo tài khoản mẫu và các file JSON cần thiết nếu chưa tồn tại. Dữ liệu hiện có sẽ được giữ nguyên.
+
+### Bước 4: Khởi động Apache
+
+Mở XAMPP Control Panel và nhấn Start tại Apache.
+
+### Bước 5: Truy cập website
+
+Mở trình duyệt:
+
+http://localhost/codestar-portal/
+
+## 5. Tài khoản mẫu
+
+| Vai trò | Username | Password |
+|---|---|---|
+| Admin | admin | Admin@12345 |
+| Student | student@example.com | Student@12345 |
+
+Đây là tài khoản demo dành cho môi trường local.
+
+## 6. Cấu trúc dự án
+
+```text
+codestar-portal/
+├── admin/
+├── assets/
+│   └── styles.css
+├── data/
+├── database/
+│   └── seeders/
+│       ├── DatabaseSeeder.php
+│       └── run.php
+├── includes/
+├── logs/
+├── public/
+├── src/
+│   ├── Exceptions/
+│   ├── Logging/
+│   ├── Models/
+│   ├── Repositories/
+│   │   └── Contracts/
+│   ├── Services/
+│   └── bootstrap.php
+├── student/
+├── uploads/
+├── vendor/
+├── composer.json
+├── composer.lock
+├── login.php
+├── register.php
+└── README.md
+```
+
+## 7. Dữ liệu và lưu ý
+
+- `data/users.json`: tài khoản người dùng.
+- `data/registrations.json`: thông tin đăng ký khóa học.
+- `uploads/`: ảnh học viên tải lên.
+- `logs/`: nhật ký hoạt động và lỗi ứng dụng.
+- `vendor/`: thư viện Composer.
+
+Các thư mục và file dữ liệu cá nhân không được đưa lên repository công khai.
+
+Nếu chạy trên máy mới, hãy sử dụng `composer seed` để khởi tạo dữ liệu.
+
+## 8. Repository
 
 https://github.com/ducbui2005hadd/dangkihoc-codestar

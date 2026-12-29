@@ -13,6 +13,9 @@
             "App\\": "src/"
         }
     },
+    "scripts": {
+       	"seed": "php database/seeders/run.php"
+    },
     "config": {
         "optimize-autoloader": true,
         "sort-packages": true
