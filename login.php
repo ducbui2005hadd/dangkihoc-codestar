@@ -1,7 +1,10 @@
-
 <?php
+
+use App\Repositories\JsonStudentRepository;
+
 session_start();
 
+require_once __DIR__ . '/src/bootstrap.php';
 require_once __DIR__ . '/includes/functions.php';
 
 $error = '';
@@ -11,23 +14,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    $file = __DIR__ . '/data/users.json';
-    $users = [];
-
-    if (file_exists($file)) {
-        $users = json_decode(file_get_contents($file), true) ?? [];
-    }
+    $repository = new JsonStudentRepository();
+    $users = $repository->findAll();
 
     foreach ($users as $user) {
 
         if (
-            $user['username'] === $username &&
-            password_verify($password, $user['password'])
+            $user->getUsername() === $username &&
+            password_verify($password, $user->getPassword())
         ) {
 
             if (
-                ($user['role'] ?? '') === 'student' &&
-                ($user['status'] ?? 'active') === 'locked'
+                $user->getRole() === 'student' &&
+                $user->getStatus() === 'locked'
             ) {
                 $error = 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Admin.';
                 break;
@@ -36,13 +35,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_regenerate_id(true);
 
             $_SESSION['user'] = [
-                'id' => $user['id'],
-                'username' => $user['username'],
-                'email' => $user['email'] ?? null,
-                'role' => $user['role']
+                'id' => $user->getId(),
+                'username' => $user->getUsername(),
+                'email' => $user->getEmail() ?: null,
+                'role' => $user->getRole()
             ];
 
-            if ($user['role'] === 'admin') {
+            if ($user->getRole() === 'admin') {
                 header('Location: admin/dashboard.php');
             } else {
                 header('Location: student/dashboard.php');
@@ -53,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($error === '') {
-    $error = 'Tên đăng nhập hoặc mật khẩu không chính xác.';
+        $error = 'Tên đăng nhập hoặc mật khẩu không chính xác.';
     }
 }
 ?>
