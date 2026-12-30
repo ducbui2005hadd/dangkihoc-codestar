@@ -125,6 +125,36 @@ Các thư mục và file dữ liệu cá nhân không được đưa lên reposi
 
 Nếu chạy trên máy mới, hãy sử dụng `composer seed` để khởi tạo dữ liệu.
 
-## 8. Repository
+## 8.PHP Native vs Laravel Comparison
+
+The Codestar Academy Portal was implemented in two versions: PHP Native and Laravel.
+
+### Lines of Code (LOC)
+
+| Metric | PHP Native | Laravel |
+|---|---:|---:|
+| PHP / Source Files | 26 | 50 |
+| Lines of Code | 1,440 | 3,221 |
+
+**Scope of measurement:**
+- PHP Native: all PHP files excluding Laravel and vendor directories.
+- Laravel: application code, routes, Blade views, migrations, factories, and seeders.
+- Third-party vendor packages and generated cache files are excluded.
+
+The Laravel implementation contains more lines of code because it follows a structured MVC architecture and separates responsibilities into controllers, models, form requests, migrations, factories, seeders, and Blade templates.
+
+### 5 Things Laravel Provides
+
+1. **Routing:** Resource Controllers and named routes simplify CRUD routing.
+2. **Validation:** Form Requests centralize validation rules and error messages.
+3. **Database ORM:** Eloquent provides models and relationships instead of manually handling database queries.
+4. **Database Management:** Migrations, factories, and seeders make database structure and sample data reproducible.
+5. **View Architecture:** Blade layouts and templates support reusable UI components and cleaner presentation logic.
+
+### Conclusion
+
+PHP Native offers direct control and a relatively small implementation for this project. Laravel introduces more structure and conventions, making the application easier to organize, extend, and maintain as its features grow.
+
+## 9. Repository
 
 https://github.com/ducbui2005hadd/dangkihoc-codestar
